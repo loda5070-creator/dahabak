@@ -172,24 +172,38 @@ function loadPrices(){
   ]).then(function(res){
     var problems=[];
 
-    // السوق المصري
-    if(res[0].status==="fulfilled" && res[0].value && res[0].value.prices){
-      var g=res[0].value, p=g.prices;
-      state.prices={ "21":p["21"], "24":p["24"], "18":p["18"] };
-      ["21","24","18"].forEach(function(k){
-        var el=document.getElementById("k"+k), v=p[k];
-        el.innerHTML = v ? ('<span class="buy">'+fmt(v.buy)+'</span> <small>شراء</small> · <span class="sell">'+fmt(v.sell)+'</span> <small>بيع</small>') : "—";
-      });
+    // السوق المصري — لازم نتأكد إن الرد صالح، ولو مش صالح نفضّي الحالة عشان الحاسبة متحسبش بسعر قديم
+    var p = (res[0].status==="fulfilled" && res[0].value && res[0].value.prices) ? res[0].value.prices : null;
+    function validKarat(v){
+      return !!v && isFinite(Number(v.buy)) && isFinite(Number(v.sell)) && Number(v.buy)>0 && Number(v.sell)>0;
+    }
+    var next = {"21":null,"24":null,"18":null}, missing=[];
+    ["21","24","18"].forEach(function(k){
+      if(p && validKarat(p[k])) next[k] = {buy:Number(p[k].buy), sell:Number(p[k].sell)};
+      else missing.push(k);
+    });
+    var anyValid = ["21","24","18"].some(function(k){ return next[k]; });
+    state.prices = anyValid ? next : null;
+    state.at = null;
+
+    ["21","24","18"].forEach(function(k){
+      var el=document.getElementById("k"+k), v=next[k];
+      el.innerHTML = v ? ('<span class="buy">'+fmt(v.buy)+'</span> <small>شراء</small> · <span class="sell">'+fmt(v.sell)+'</span> <small>بيع</small>') : "—";
+    });
+
+    if(anyValid){
+      var g=res[0].value;
       var chk = g.checked_at ? new Date(g.checked_at) : null;
       var chg = g.price_changed_at ? new Date(g.price_changed_at) : null;
       var line = "المصدر: جراماتي (gramaty.app)";
       if(chk) line += " · اتشاف " + clock(chk) + " (" + ago(chk) + ")";
       if(chg) line += " · آخر تغير في السعر " + dt(chg);
+      if(missing.length) line += " · عيار " + missing.join(" و") + " مش متاح دلوقتي";
       document.getElementById("karat-src").innerHTML = line;
       state.at = chk;
+      if(missing.length) problems.push("عيار " + missing.join(" و"));
     } else {
-      ["21","24","18"].forEach(function(k){ document.getElementById("k"+k).textContent="—"; });
-      document.getElementById("karat-src").innerHTML='<span class="dot off"></span>تعذر جلب أسعار السوق المصري';
+      document.getElementById("karat-src").innerHTML='<span class="dot off"></span>تعذر جلب أسعار السوق المصري — الحاسبة متوقفة لحد ما الأسعار ترجع';
       problems.push("أسعار السوق المصري");
     }
 
