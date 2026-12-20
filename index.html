@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دهبك — أسعار الذهب وحاسبة الذهب</title>
+<meta name="theme-color" content="#0d1014">
+<style>
+:root{--bg:#0d1014;--card:#161b22;--line:#242c37;--tx:#eaeef4;--mut:#8f9bab;--gold:#d9b23f;--up:#3fb37f;--down:#e0584f;--warn:#e0a94f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:14px 14px 92px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:4px 0 14px}
+.brand{font-size:22px;font-weight:800;color:var(--gold);letter-spacing:-.02em}
+.brand small{display:block;font-size:11.5px;color:var(--mut);font-weight:500;letter-spacing:0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#12171e;border:1px solid var(--line);border-radius:14px;padding:5px;position:fixed;bottom:12px;left:14px;right:14px;max-width:492px;margin:0 auto;z-index:9}
+.tabs button{background:transparent;border:0;color:var(--mut);font:inherit;font-weight:600;font-size:13.5px;padding:10px 4px;border-radius:10px}
+.tabs button.on{background:var(--gold);color:#141414}
+section{display:none}
+section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+h2{font-size:14px;color:var(--mut);font-weight:600;margin:16px 0 8px}
+.priceRow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.priceRow:first-child{border-top:0}
+.k{font-size:13.5px;color:var(--mut)}
+.v{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.v small{font-size:11px;color:var(--mut);font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.buy{color:var(--gold)}
+.sell{color:#9fd3b5}
+.src{font-size:11px;color:var(--mut);margin-top:8px;line-height:1.6}
+.hero{text-align:center;padding:6px 0 2px}
+.hero .big{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.hero .lbl{font-size:12px;color:var(--mut)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:5px}
+input,select{width:100%;background:#0f141a;border:1px solid var(--line);color:var(--tx);border-radius:11px;padding:12px;font:inherit;font-size:16px}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:-1px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;background:#0f141a;border:1px solid var(--line);color:var(--mut);border-radius:11px;padding:10px;font:inherit;font-size:14px}
+.seg button.on{border-color:var(--gold);color:var(--gold)}
+.result{background:#101720;border:1px solid var(--line);border-radius:14px;padding:14px}
+.result .line{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.result .line:first-child{border-top:0}
+.result .tot{font-size:22px;font-weight:800;color:var(--gold)}
+.note{font-size:11.5px;color:var(--mut);margin-top:10px;line-height:1.7}
+button.act{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#1b222c;color:var(--tx);font:inherit;font-weight:600;margin-top:10px}
+button.act:active{background:#232c38}
+.err{color:var(--down);font-size:12.5px;margin-top:8px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--up);margin-inline-end:5px;vertical-align:middle}
+.dot.off{background:var(--down)}
+.dot.warn{background:var(--warn)}
+a{color:var(--gold)}
+.plan{font-size:14px}
+.plan .row{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
+.plan .row:first-child{border-top:0}
+.plan .row span:last-child{font-weight:700;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:7px;padding:2px 7px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">دهبك<small>أسعار السوق المصري وحاسبة الذهب</small></div>
+    <span class="badge" id="live-badge">بيتم التحميل…</span>
+  </header>
+
+  <!-- ===== الأسعار ===== -->
+  <section id="tab-prices" class="on">
+    <h2>الأسعار في السوق المصري (جرام · جنيه)</h2>
+    <div class="card" id="karats">
+      <div class="priceRow"><span class="k">عيار ٢١</span><span class="v" id="k21">—</span></div>
+      <div class="priceRow"><span class="k">عيار ٢٤</span><span class="v" id="k24">—</span></div>
+      <div class="priceRow"><span class="k">عيار ١٨</span><span class="v" id="k18">—</span></div>
+      <div class="src" id="karat-src">بيتم التحميل…</div>
+    </div>
+    <div class="card">
+      <div class="priceRow"><span class="k">الدولار في مصر <span class="badge">مرجعي</span></span><span class="v" id="usd">—</span></div>
+      <div class="src" id="usd-src">بيتم التحميل…</div>
+      <div class="priceRow"><span class="k">الأونصة عالميًا</span><span class="v" id="ounce">—</span></div>
+      <div class="src" id="ounce-src">بيتم التحميل…</div>
+    </div>
+    <div class="err" id="err" style="display:none"></div>
+    <button class="act" id="refresh">حدّث الأسعار</button>
+    <p class="note">الأسعار من السوق المصري (شراء = اللي بتدفعه للمحل، بيع = اللي بياخده المحل منك). الرقم استرشادي ومش سعر محل بعينه، وبيتغير على مدار اليوم.</p>
+  </section>
+
+  <!-- ===== الحاسبة ===== -->
+  <section id="tab-calc">
+    <h2>حاسبة السعر</h2>
+    <div class="card">
+      <div class="field">
+        <label>الوزن (جرام)</label>
+        <input id="w" type="number" inputmode="decimal" min="0" step="0.1" value="10">
+      </div>
+      <div class="field">
+        <label>العيار</label>
+        <div class="seg" id="karat-seg">
+          <button data-k="21" class="on">٢١</button>
+          <button data-k="24">٢٤</button>
+          <button data-k="18">١٨</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>المصنعية</label>
+        <div class="seg" id="mk-seg">
+          <button data-m="pct" class="on">% من سعر الجرام</button>
+          <button data-m="egp">جنيه لكل جرام</button>
+        </div>
+      </div>
+      <div class="field">
+        <label id="mk-label">قيمة المصنعية (%)</label>
+        <input id="mk" type="number" inputmode="decimal" min="0" step="0.5" value="6">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="line"><span>سعر الجرام (شراء)</span><span id="r-gram">—</span></div>
+      <div class="line"><span>قيمة الذهب</span><span id="r-gold">—</span></div>
+      <div class="line"><span>المصنعية</span><span id="r-mk">—</span></div>
+      <div class="line"><span>الإجمالي التقديري</span><span class="tot" id="r-total">—</span></div>
+      <div class="line"><span>قيمة الاسترداد (بيع)</span><span id="r-back">—</span></div>
+      <div class="note">الحساب تقديري: على أساس أسعار السوق دلوقتي، من غير ضريبة أو دمغة أو فصال. سعر المحل بيختلف.</div>
+    </div>
+    <div class="err" id="calc-err" style="display:none">محتاج أسعار السوق الأول — افتح تبويب الأسعار وحدّث.</div>
+  </section>
+
+  <!-- ===== قرار اليوم ===== -->
+  <section id="tab-plan">
+    <h2>قرار اليوم</h2>
+    <div class="card">
+      <div class="plan" id="plan-body">
+        <div class="src">بيتم التحميل…</div>
+      </div>
+      <div class="src" id="plan-src"></div>
+    </div>
+    <p class="note">ده ملخص الخطة المنشورة في سجل الإشارات بتاع صاحبه، مش توصية من التطبيق. مفيش نسبة نجاح ولا وعد بأي مكسب، والسجل كله (بما فيه الخسائر) منشور على الرابط.</p>
+    <a class="act" style="display:block;text-align:center;text-decoration:none" href="https://loda5070-creator.github.io/gold-analysis/signals/" target="_blank" rel="noopener">افتح سجل الإشارات كامل</a>
+  </section>
+</div>
+
+<nav class="tabs">
+  <button data-t="prices" class="on">الأسعار</button>
+  <button data-t="calc">الحاسبة</button>
+  <button data-t="plan">قرار اليوم</button>
+</nav>
+
+<script>
+"use strict";
+var GRAMATY = "https://api.gramaty.app/v1/latest.json";
+var GOLD = "https://api.gold-api.com/price/XAU";
+var FX = "https://open.er-api.com/v6/latest/USD";
+var SIGNALS = "https://loda5070-creator.github.io/gold-analysis/signals/";
+var state = {prices:null, at:null};
+
+function fmt(n,d){ if(n===null||n===undefined||isNaN(n)) return "—"; return Number(n).toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
+function clock(d){ return d.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}); }
+function dt(d){ return d.toLocaleDateString("ar-EG",{day:"numeric",month:"long"}) + " · " + clock(d); }
+function ago(d){ var m=Math.round((Date.now()-d.getTime())/60000);
+  if(m<1) return "دلوقتي"; if(m<60) return "قبل "+m+" دقيقة";
+  var h=Math.round(m/60); if(h<24) return "قبل "+h+" ساعة"; return "قبل "+Math.round(h/24)+" يوم"; }
+
+// ---------- tabs ----------
+document.querySelectorAll(".tabs button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".tabs button").forEach(function(x){x.classList.remove("on")});
+    document.querySelectorAll("section").forEach(function(s){s.classList.remove("on")});
+    b.classList.add("on");
+    document.getElementById("tab-"+b.dataset.t).classList.add("on");
+    if(b.dataset.t==="plan" && !document.getElementById("plan-body").dataset.loaded) loadPlan();
+  });
+});
+
+// ---------- prices ----------
+function loadPrices(){
+  var btn=document.getElementById("refresh"), err=document.getElementById("err");
+  btn.disabled=true; btn.textContent="بيحدّث…"; err.style.display="none";
+  var badge=document.getElementById("live-badge"); badge.textContent="بيتم التحميل…";
+
+  Promise.allSettled([
+    fetch(GRAMATY,{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); }),
+    fetch(GOLD,{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); }),
+    fetch(FX,{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+  ]).then(function(res){
+    var problems=[];
+
+    // السوق المصري
+    if(res[0].status==="fulfilled" && res[0].value && res[0].value.prices){
+      var g=res[0].value, p=g.prices;
+      state.prices={ "21":p["21"], "24":p["24"], "18":p["18"] };
+      ["21","24","18"].forEach(function(k){
+        var el=document.getElementById("k"+k), v=p[k];
+        el.innerHTML = v ? ('<span class="buy">'+fmt(v.buy)+'</span> <small>شراء</small> · <span class="sell">'+fmt(v.sell)+'</span> <small>بيع</small>') : "—";
+      });
+      var chk = g.checked_at ? new Date(g.checked_at) : null;
+      var chg = g.price_changed_at ? new Date(g.price_changed_at) : null;
+      var line = "المصدر: جراماتي (gramaty.app)";
+      if(chk) line += " · اتشاف " + clock(chk) + " (" + ago(chk) + ")";
+      if(chg) line += " · آخر تغير في السعر " + dt(chg);
+      document.getElementById("karat-src").innerHTML = line;
+      state.at = chk;
+    } else {
+      ["21","24","18"].forEach(function(k){ document.getElementById("k"+k).textContent="—"; });
+      document.getElementById("karat-src").innerHTML='<span class="dot off"></span>تعذر جلب أسعار السوق المصري';
+      problems.push("أسعار السوق المصري");
+    }
+
+    // الدولار (مرجعي)
+    if(res[2].status==="fulfilled" && res[2].value && res[2].value.rates && res[2].value.rates.EGP){
+      var f=res[2].value;
+      document.getElementById("usd").textContent = fmt(f.rates.EGP,2) + " جنيه";
+      var last=f.time_last_update_utc?new Date(f.time_last_update_utc):null;
+      document.getElementById("usd-src").textContent = last
+        ? "المصدر: open.er-api.com · آخر تحديث " + dt(last) + " (" + ago(last) + ") · بيتحدث مرة في اليوم"
+        : "المصدر: open.er-api.com · مش سعر لحظي";
+    } else {
+      document.getElementById("usd").textContent="—";
+      document.getElementById("usd-src").innerHTML='<span class="dot off"></span>تعذر جلب سعر الدولار';
+      problems.push("سعر الدولار");
+    }
+
+    // الأونصة
+    if(res[1].status==="fulfilled" && typeof res[1].value.price==="number"){
+      var au=res[1].value, t=au.updatedAt?new Date(au.updatedAt):null;
+      document.getElementById("ounce").textContent = "$" + fmt(au.price,2);
+      document.getElementById("ounce-src").innerHTML = t
+        ? '<span class="dot"></span>المصدر: gold-api.com · آخر تحديث ' + clock(t) + " (" + ago(t) + ")"
+        : "المصدر: gold-api.com";
+    } else {
+      document.getElementById("ounce").textContent="—";
+      document.getElementById("ounce-src").innerHTML='<span class="dot off"></span>تعذر جلب سعر الأونصة';
+      problems.push("سعر الأونصة");
+    }
+
+    badge.textContent = problems.length ? "ناقص: " + problems.join(" و") : "الأسعار محدثة";
+    if(problems.length){
+      err.style.display="block";
+      err.textContent="مش قادر أجيب "+problems.join(" و")+" دلوقتي. جرّب التحديث تاني بعد شوية — مش هعرض أرقام قديمة على إنها حقيقية.";
+    }
+    btn.disabled=false; btn.textContent="حدّث الأسعار";
+    calc();
+  });
+}
+
+// ---------- calculator ----------
+var karat="21", mkMode="pct";
+document.querySelectorAll("#karat-seg button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll("#karat-seg button").forEach(function(x){x.classList.remove("on")});
+    b.classList.add("on"); karat=b.dataset.k; calc();
+  });
+});
+document.querySelectorAll("#mk-seg button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll("#mk-seg button").forEach(function(x){x.classList.remove("on")});
+    b.classList.add("on"); mkMode=b.dataset.m;
+    document.getElementById("mk-label").textContent = mkMode==="pct" ? "قيمة المصنعية (%)" : "المصنعية (جنيه لكل جرام)";
+    calc();
+  });
+});
+document.getElementById("w").addEventListener("input",calc);
+document.getElementById("mk").addEventListener("input",calc);
+
+function calc(){
+  var w=parseFloat(document.getElementById("w").value);
+  var mk=parseFloat(document.getElementById("mk").value);
+  var ok = state.prices && state.prices[karat] && !isNaN(w) && w>0;
+  document.getElementById("calc-err").style.display = ok ? "none" : "block";
+  if(!ok){
+    ["r-gram","r-gold","r-mk","r-total","r-back"].forEach(function(id){ document.getElementById(id).textContent="—"; });
+    return;
+  }
+  var pr=state.prices[karat];
+  var gramBuy=pr.buy, gramSell=pr.sell;
+  var goldVal=w*gramBuy;
+  var mkVal = isNaN(mk) ? 0 : (mkMode==="pct" ? goldVal*mk/100 : w*mk);
+  var total=goldVal+mkVal;
+  var back=w*gramSell;
+  document.getElementById("r-gram").textContent = fmt(gramBuy) + " جنيه";
+  document.getElementById("r-gold").textContent = fmt(goldVal) + " جنيه";
+  document.getElementById("r-mk").textContent = fmt(mkVal) + " جنيه";
+  document.getElementById("r-total").textContent = fmt(total) + " جنيه";
+  document.getElementById("r-back").textContent = fmt(back) + " جنيه";
+}
+
+// ---------- today's plan (from the published log) ----------
+function loadPlan(){
+  var box=document.getElementById("plan-body"), src=document.getElementById("plan-src");
+  box.dataset.loaded="1";
+  fetch(SIGNALS,{cache:"no-store"}).then(function(r){ return r.text(); }).then(function(txt){
+    var upd = (txt.match(/const UPDATED='([^']+)'/)||[])[1];
+    var open = txt.match(/\{[^{}]*r:\s*'open'[^{}]*\}/);
+    if(!open){
+      box.innerHTML='<div class="src">مفيش خطة مفتوحة في السجل دلوقتي. الخطة الجديدة بتتنشر على القناة كل صباح.</div>';
+      if(upd) src.textContent="آخر تحديث للسجل: "+upd;
+      return;
+    }
+    var o=open[0];
+    function f(k){
+      var m=o.match(new RegExp(k+":\\s*(?:'([^']*)'|(-?[0-9.]+))"));
+      if(!m) return null;
+      var v = (m[1]!==undefined && m[1]!==null) ? m[1] : m[2];
+      if(/^-?[0-9.]+$/.test(v)) return fmt(Number(v));
+      return v;
+    }
+    var dir=f("dir"), lo=f("lo"), hi=f("hi"), t1=f("t1"), t2=f("t2"), stop=f("stop"), fill=f("fill");
+    var rows=[];
+    if(dir) rows.push(["الاتجاه",dir]);
+    if(lo&&hi) rows.push(["منطقة الدخول",lo+" – "+hi]);
+    if(t1) rows.push(["الهدف الأول",t1]);
+    if(t2) rows.push(["الهدف التاني",t2]);
+    if(stop) rows.push(["الوقف",stop]);
+    rows.push(["الحالة", fill ? ("منفذة "+fill) : "لسه ما اتنفذتش"]);
+    box.innerHTML = rows.map(function(r){ return '<div class="row"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>'; }).join("");
+    src.textContent = "من سجل الإشارات" + (upd ? " · آخر تحديث للسجل: "+upd : "");
+  }).catch(function(){
+    box.innerHTML='<div class="src">تعذر قراءة السجل دلوقتي. افتحه من اللينك تحت.</div>';
+  });
+}
+
+document.getElementById("refresh").addEventListener("click",loadPrices);
+loadPrices();
